@@ -35,7 +35,7 @@ elif choose == str(2):
                 for y in range(text.count(".")):
                     if len(textlist[y]) > 26:
                         raise ValueError("there are more than 26 'a's")
-                    if len(textlist[y]) == 0:
+                    if len(textlist[y]) == 0: #ai
                         raise ValueError("there is an empty part")
                 for i in range(text.count(".")):
                     decoderesult = str(decoderesult) + (lower[len(textlist[i]) - 1])
