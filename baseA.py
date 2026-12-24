@@ -33,7 +33,7 @@ elif choose == str(2):
             if text[-1] == ".":
                 textlist = text.split(".")
                 for y in range(text.count(".")):
-                    if len(textlist[y]) > 27:
+                    if len(textlist[y]) > 26:
                         raise ValueError("there are more than 26 'a's")
                     if len(textlist[y]) == 0:
                         raise ValueError("there is an empty part")
