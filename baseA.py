@@ -1,5 +1,6 @@
 #baseA (i dont care about the name)
 #encodes text into 'A'
+#95% human written yay
 import string
 
 i = 0
@@ -32,14 +33,16 @@ elif choose == str(2):
             if text[-1] == ".":
                 textlist = text.split(".")
                 for y in range(text.count(".")):
-                    if len(textlist[i]) > 26:
+                    if len(textlist[y]) > 27:
                         raise ValueError("there are more than 26 'a's")
-
+                    if len(textlist[y]) == 0:
+                        raise ValueError("there is an empty part")
                 for i in range(text.count(".")):
                     decoderesult = str(decoderesult) + (lower[len(textlist[i]) - 1])
                 decoderesult = decoderesult[1:]
                 print (decoderesult)
-            
+
+
             else:
                 raise ValueError("the text doesnt end with .")
         else:
