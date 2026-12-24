@@ -14,28 +14,36 @@ choose = input("1. encode\n2. decode\n")
 if choose == str(1):
     print("it wont encode upper alphabet")
     text = input("type 'ENGLISH' text to encode\n")
-    if text.isalpha() == True:
+    if bool(text) and all(c in string.ascii_letters for c in text) == True: #ai generated fuck
         text = text.lower()    
         for i in range(len(text)):
             encoderesult = str(encoderesult) + "a" * int(lower.index(text[i]) + 1)
             encoderesult = str(encoderesult) + "."
         encoderesult = encoderesult[1:]
         print (encoderesult)
-    elif text.isalpha() == False:
-        raise NameError("dont put anything but english")
+    else:
+        raise ValueError("there are other things")
 
 elif choose == str(2):
     text = input("type text to decode (example:aaa.aaaaa.aa.)\n")
     is_valid = all(c in {'a', '.'} for c in text) #this line is ai generated lol
     if is_valid == True:
-        if text[-1] == ".":
-            textlist = text.split(".")
-            for i in range(text.count(".")):
-                decoderesult = str(decoderesult) + (lower[len(textlist[i]) - 1])
-            decoderesult = decoderesult[1:]
-            print (decoderesult)
+        if text:
+            if text[-1] == ".":
+                textlist = text.split(".")
+                for y in range(text.count(".")):
+                    if len(textlist[i]) > 26:
+                        raise ValueError("there are more than 26 'a's")
+
+                for i in range(text.count(".")):
+                    decoderesult = str(decoderesult) + (lower[len(textlist[i]) - 1])
+                decoderesult = decoderesult[1:]
+                print (decoderesult)
+            
+            else:
+                raise ValueError("the text doesnt end with .")
         else:
-            raise ValueError("the text doesnt end with .")
+            raise ValueError("there is nothing")
     else:
         raise ValueError("there are other things")
 
