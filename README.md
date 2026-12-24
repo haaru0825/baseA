@@ -1,5 +1,8 @@
 # baseA
-a encryption that doesnt hide a text lol
+a encryption which is so simple that it doesnt hide a text
+
+# how to run it
+run baseA.py
 
 # how does it work
 if the text is 'idk', it encodes like this:
